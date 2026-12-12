@@ -9,10 +9,12 @@ import { useAppDispatch } from '../../../core/hooks';
 import type { AuthStackParamList } from '../../../core/navigation/types';
 import { Button } from '../../../shared/components/Button';
 import { FormScreen } from '../../../shared/components/FormScreen';
+import { Notice } from '../../../shared/components/Notice';
 import { useTheme } from '../../../shared/theme';
 import { getErrorMessage } from '../../../shared/utils/getErrorMessage';
 import { useLoginMutation } from '../authApi';
 import { FormInput } from '../components/FormInput';
+import { DEMO_ACCOUNT } from '../demoAccount';
 import { loginSchema, type LoginValues } from '../schemas';
 import { signIn } from '../thunks';
 
@@ -23,7 +25,7 @@ export function LoginScreen({ navigation, route }: Props) {
   const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
   const [error, setError] = useState<string | null>(null);
-  const { control, handleSubmit } = useForm<LoginValues>({
+  const { control, handleSubmit, setValue } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { username: '', password: '' },
   });
@@ -36,9 +38,16 @@ export function LoginScreen({ navigation, route }: Props) {
       const user = { id, username, firstName, lastName, email };
       await dispatch(signIn({ token: accessToken, user }));
     } catch (caught) {
-      setError(getErrorMessage(caught));
+      const rejected = (caught as { status?: unknown }).status === 400;
+      setError(rejected ? 'Incorrect username or password.' : getErrorMessage(caught));
     }
   });
+
+  const signInWithDemo = () => {
+    setValue('username', DEMO_ACCOUNT.username);
+    setValue('password', DEMO_ACCOUNT.password);
+    void onSubmit();
+  };
 
   return (
     <FormScreen>
@@ -49,10 +58,11 @@ export function LoginScreen({ navigation, route }: Props) {
       </Text>
 
       {route.params?.registered ? (
-        <Text style={[typography.body, styles.center, { color: colors.success }]}>
-          Registration successful. DummyJSON does not save new accounts, so sign in with the demo
-          account: emilys / emilyspass
-        </Text>
+        <Notice
+          icon="check-circle"
+          title="Account created"
+          message="This is a demo app, so new accounts cannot sign in yet. Tap “Try the demo account” to continue."
+        />
       ) : null}
 
       <FormInput control={control} name="username" label="Username" />
@@ -74,6 +84,12 @@ export function LoginScreen({ navigation, route }: Props) {
       ) : null}
 
       <Button label="Sign in" icon="log-in" loading={isLoading} onPress={onSubmit} />
+      <Button
+        label="Try the demo account"
+        variant="link"
+        icon="user-check"
+        onPress={signInWithDemo}
+      />
       <Button
         label="Create an account"
         variant="link"

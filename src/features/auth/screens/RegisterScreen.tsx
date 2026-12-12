@@ -7,6 +7,7 @@ import { Text } from 'react-native';
 import type { AuthStackParamList } from '../../../core/navigation/types';
 import { Button } from '../../../shared/components/Button';
 import { FormScreen } from '../../../shared/components/FormScreen';
+import { Notice } from '../../../shared/components/Notice';
 import { useTheme } from '../../../shared/theme';
 import { getErrorMessage } from '../../../shared/utils/getErrorMessage';
 import { useRegisterMutation } from '../authApi';
@@ -44,6 +45,10 @@ export function RegisterScreen({ navigation }: Props) {
 
   return (
     <FormScreen edges={['bottom', 'left', 'right']}>
+      <Notice
+        title="Demo sign-up"
+        message="Accounts made here are not saved, so please do not use a real password."
+      />
       <FormInput control={control} name="firstName" label="First name" autoCapitalize="words" />
       <FormInput control={control} name="lastName" label="Last name" autoCapitalize="words" />
       <FormInput control={control} name="username" label="Username" />
