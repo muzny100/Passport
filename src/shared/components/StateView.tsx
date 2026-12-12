@@ -2,11 +2,18 @@ import { Feather } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '../theme';
+import { Button } from './Button';
 
-type Props = { icon: keyof typeof Feather.glyphMap; title: string; message: string };
+type Props = {
+  icon: keyof typeof Feather.glyphMap;
+  title: string;
+  message: string;
+  actionLabel?: string;
+  onAction?: () => void;
+};
 
-/** Centred icon and message, used for empty screens. */
-export function PlaceholderScreen({ icon, title, message }: Props) {
+/** Centred icon and message for empty and error states, with an optional button. */
+export function StateView({ icon, title, message, actionLabel, onAction }: Props) {
   const { colors, spacing, typography } = useTheme();
 
   return (
@@ -19,6 +26,9 @@ export function PlaceholderScreen({ icon, title, message }: Props) {
       <Feather name={icon} size={48} color={colors.textMuted} />
       <Text style={[typography.heading, styles.center, { color: colors.text }]}>{title}</Text>
       <Text style={[typography.body, styles.center, { color: colors.textMuted }]}>{message}</Text>
+      {actionLabel && onAction ? (
+        <Button label={actionLabel} icon="refresh-cw" onPress={onAction} />
+      ) : null}
     </View>
   );
 }
