@@ -1,10 +1,24 @@
-import { colors, MAX_CONTENT_WIDTH, MIN_TOUCH, radius, spacing, typography } from './tokens';
+import { useSelector } from 'react-redux';
 
-const theme = { colors, spacing, radius, typography };
+import {
+  darkColors,
+  lightColors,
+  MAX_CONTENT_WIDTH,
+  MIN_TOUCH,
+  radius,
+  spacing,
+  typography,
+} from './tokens';
 
-export type Theme = typeof theme;
+const light = { dark: false, colors: lightColors, spacing, radius, typography };
+const dark = { ...light, dark: true, colors: darkColors };
 
-/** Components read the theme through this hook, so it can become switchable later. */
-export const useTheme = (): Theme => theme;
+export type Theme = typeof light;
+
+/** The current theme. Every component takes its colours from here. */
+export const useTheme = (): Theme => {
+  const isDark = useSelector((state: { theme: { dark: boolean } }) => state.theme.dark);
+  return isDark ? dark : light;
+};
 
 export { MAX_CONTENT_WIDTH, MIN_TOUCH };

@@ -6,6 +6,8 @@ import { countriesApi } from '../features/countries/countriesApi';
 import { ratesApi } from '../features/currency/ratesApi';
 import { favouritesReducer, favouriteToggled } from '../features/favourites/favouritesSlice';
 import { favouritesStorage } from '../features/favourites/favouritesStorage';
+import { darkModeSet, themeReducer } from '../shared/theme/themeSlice';
+import { themeStorage } from '../shared/theme/themeStorage';
 
 const persistence = createListenerMiddleware();
 persistence.startListening({
@@ -18,9 +20,17 @@ persistence.startListening({
   },
 });
 
+persistence.startListening({
+  actionCreator: darkModeSet,
+  effect: async (action) => {
+    await themeStorage.save(action.payload);
+  },
+});
+
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    theme: themeReducer,
     favourites: favouritesReducer,
     [authApi.reducerPath]: authApi.reducer,
     [countriesApi.reducerPath]: countriesApi.reducer,

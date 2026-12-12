@@ -1,4 +1,4 @@
-export const colors = {
+export const lightColors = {
   background: '#F6F7FB',
   surface: '#FFFFFF',
   text: '#141824',
@@ -11,7 +11,20 @@ export const colors = {
   success: '#1B7F4B',
 };
 
-export type ThemeColors = typeof colors;
+export type ThemeColors = typeof lightColors;
+
+export const darkColors: ThemeColors = {
+  background: '#0E1220',
+  surface: '#171D2F',
+  text: '#F1F3FA',
+  textMuted: '#A3ABC2',
+  primary: '#8AA8FF',
+  onPrimary: '#0B1020',
+  border: '#2C344C',
+  danger: '#FF8A80',
+  dangerSoft: '#3A2029',
+  success: '#66D19E',
+};
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
 

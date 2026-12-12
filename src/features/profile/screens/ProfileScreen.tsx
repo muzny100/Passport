@@ -1,14 +1,15 @@
 import { Feather } from '@expo/vector-icons';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import { useAppDispatch, useAppSelector } from '../../../core/hooks';
 import { Button } from '../../../shared/components/Button';
 import { FormScreen } from '../../../shared/components/FormScreen';
-import { useTheme } from '../../../shared/theme';
+import { MIN_TOUCH, useTheme } from '../../../shared/theme';
+import { darkModeSet } from '../../../shared/theme/themeSlice';
 import { signOut } from '../../auth/thunks';
 
 export function ProfileScreen() {
-  const { colors, typography } = useTheme();
+  const { colors, dark, radius, spacing, typography } = useTheme();
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth.user);
 
@@ -23,11 +24,36 @@ export function ProfileScreen() {
         {'\n'}
         {user?.email}
       </Text>
+      <View
+        style={[
+          styles.row,
+          {
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+            borderRadius: radius.md,
+            gap: spacing.md,
+            paddingHorizontal: spacing.md,
+          },
+        ]}
+      >
+        <Feather name="moon" size={20} color={colors.primary} />
+        <Text style={[typography.body, styles.label, { color: colors.text }]}>Dark mode</Text>
+        <Switch
+          accessibilityLabel="Dark mode"
+          value={dark}
+          onValueChange={(value) => {
+            dispatch(darkModeSet(value));
+          }}
+          trackColor={{ true: colors.primary, false: colors.border }}
+        />
+      </View>
       <Button label="Log out" icon="log-out" variant="danger" onPress={() => dispatch(signOut())} />
     </FormScreen>
   );
 }
 
 const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, minHeight: MIN_TOUCH },
+  label: { flex: 1 },
   center: { textAlign: 'center', alignSelf: 'center' },
 });
