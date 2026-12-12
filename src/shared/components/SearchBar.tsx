@@ -1,11 +1,11 @@
 import { Feather } from '@expo/vector-icons';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { MIN_TOUCH, useTheme } from '../../../shared/theme';
+import { MIN_TOUCH, useTheme } from '../theme';
 
-type Props = { value: string; onChangeText: (value: string) => void };
+type Props = { value: string; onChangeText: (value: string) => void; placeholder: string };
 
-export function SearchBar({ value, onChangeText }: Props) {
+export function SearchBar({ value, onChangeText, placeholder }: Props) {
   const { colors, radius, spacing, typography } = useTheme();
 
   return (
@@ -22,10 +22,10 @@ export function SearchBar({ value, onChangeText }: Props) {
     >
       <Feather name="search" size={20} color={colors.textMuted} />
       <TextInput
-        accessibilityLabel="Search countries"
+        accessibilityLabel={placeholder}
         autoCorrect={false}
         onChangeText={onChangeText}
-        placeholder="Search by country or capital"
+        placeholder={placeholder}
         placeholderTextColor={colors.textMuted}
         returnKeyType="search"
         style={[

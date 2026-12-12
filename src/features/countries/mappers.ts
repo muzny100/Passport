@@ -5,6 +5,7 @@ export const toSummary = (country: CountryResponse): CountrySummary => ({
   name: country.name,
   region: country.region,
   capital: country.capital || null,
+  currencyCodes: (country.currencies ?? []).map(({ code, name }) => ({ code, name })),
   // Built from the 2-letter code so every flag comes from the same reliable host.
   flagUrl: `https://flagcdn.com/w320/${country.alpha2Code.toLowerCase()}.png`,
 });

@@ -4,11 +4,11 @@ import { FlatList, RefreshControl, StyleSheet, useWindowDimensions, View } from 
 
 import type { HomeStackParamList } from '../../../core/navigation/types';
 import { Loading } from '../../../shared/components/Loading';
+import { SearchBar } from '../../../shared/components/SearchBar';
 import { StateView } from '../../../shared/components/StateView';
 import { useTheme } from '../../../shared/theme';
 import { getErrorMessage } from '../../../shared/utils/getErrorMessage';
 import { CountryCard } from '../components/CountryCard';
-import { SearchBar } from '../components/SearchBar';
 import { useGetCountriesQuery } from '../countriesApi';
 import { filterCountries } from '../mappers';
 
@@ -53,7 +53,11 @@ export function HomeScreen({ navigation }: Props) {
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
       <View style={{ padding: spacing.md, paddingBottom: spacing.sm }}>
-        <SearchBar value={search} onChangeText={setSearch} />
+        <SearchBar
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Search by country or capital"
+        />
       </View>
       <FlatList
         key={columns}

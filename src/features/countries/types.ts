@@ -20,6 +20,7 @@ export type CountrySummary = {
   region: string;
   capital: string | null;
   flagUrl: string;
+  currencyCodes: { code: string; name: string }[];
 };
 
 export type CountryDetails = CountrySummary & {
