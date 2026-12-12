@@ -1,5 +1,98 @@
-import { PlaceholderScreen } from '../../../shared/components/PlaceholderScreen';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useCallback, useDeferredValue, useMemo, useState } from 'react';
+import { FlatList, RefreshControl, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-export function HomeScreen() {
-  return <PlaceholderScreen icon="globe" title="Countries" message="Country list coming soon." />;
+import type { HomeStackParamList } from '../../../core/navigation/types';
+import { Loading } from '../../../shared/components/Loading';
+import { StateView } from '../../../shared/components/StateView';
+import { useTheme } from '../../../shared/theme';
+import { getErrorMessage } from '../../../shared/utils/getErrorMessage';
+import { CountryCard } from '../components/CountryCard';
+import { SearchBar } from '../components/SearchBar';
+import { useGetCountriesQuery } from '../countriesApi';
+import { filterCountries } from '../mappers';
+
+type Props = NativeStackScreenProps<HomeStackParamList, 'Countries'>;
+
+/** Wide screens (tablets, landscape) show two cards per row. */
+const TWO_COLUMN_WIDTH = 600;
+
+export function HomeScreen({ navigation }: Props) {
+  const { colors, spacing } = useTheme();
+  const columns = useWindowDimensions().width >= TWO_COLUMN_WIDTH ? 2 : 1;
+  const { data, error, isLoading, isFetching, refetch } = useGetCountriesQuery();
+  const [search, setSearch] = useState('');
+  // Keeps typing smooth while the list catches up.
+  const deferredSearch = useDeferredValue(search);
+  const countries = useMemo(
+    () => filterCountries(data ?? [], deferredSearch),
+    [data, deferredSearch],
+  );
+  const openDetails = useCallback(
+    (countryCode: string) => navigation.navigate('CountryDetails', { countryCode }),
+    [navigation],
+  );
+
+  if (isLoading) {
+    return <Loading label="Loading countries" />;
+  }
+
+  // If a refresh fails but we already have data, keep showing the list.
+  if (error && !data) {
+    return (
+      <StateView
+        icon="wifi-off"
+        title="Could not load countries"
+        message={getErrorMessage(error)}
+        actionLabel="Retry"
+        onAction={refetch}
+      />
+    );
+  }
+
+  return (
+    <View style={[styles.fill, { backgroundColor: colors.background }]}>
+      <View style={{ padding: spacing.md, paddingBottom: spacing.sm }}>
+        <SearchBar value={search} onChangeText={setSearch} />
+      </View>
+      <FlatList
+        key={columns}
+        data={countries}
+        numColumns={columns}
+        keyExtractor={(country) => country.code}
+        renderItem={({ item }) => <CountryCard country={item} onPress={openDetails} />}
+        columnWrapperStyle={columns > 1 ? { gap: spacing.sm } : undefined}
+        contentContainerStyle={[
+          styles.list,
+          { gap: spacing.sm, padding: spacing.md, paddingTop: spacing.sm },
+        ]}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        refreshControl={
+          <RefreshControl
+            refreshing={isFetching}
+            onRefresh={() => void refetch()}
+            colors={[colors.primary]}
+            tintColor={colors.primary}
+          />
+        }
+        ListEmptyComponent={
+          <StateView
+            icon="search"
+            title="No countries found"
+            message={
+              deferredSearch
+                ? `Nothing matches “${deferredSearch.trim()}”.`
+                : 'Pull down to refresh.'
+            }
+          />
+        }
+      />
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  list: { flexGrow: 1 },
+});
