@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import type { ComponentProps } from 'react';
 
+import { CountryDetailsScreen } from '../../features/countries/screens/CountryDetailsScreen';
 import { HomeScreen } from '../../features/countries/screens/HomeScreen';
 import { FavouritesScreen } from '../../features/favourites/screens/FavouritesScreen';
 import { ProfileScreen } from '../../features/profile/screens/ProfileScreen';
@@ -22,6 +23,7 @@ function HomeNavigator() {
         component={HomeScreen}
         options={{ title: `Hi, ${firstName ?? 'traveller'}` }}
       />
+      <HomeStack.Screen name="CountryDetails" component={CountryDetailsScreen} />
     </HomeStack.Navigator>
   );
 }

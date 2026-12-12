@@ -5,6 +5,7 @@ export type AuthStackParamList = {
 
 export type HomeStackParamList = {
   Countries: undefined;
+  CountryDetails: { countryCode: string };
 };
 
 export type TabParamList = {
