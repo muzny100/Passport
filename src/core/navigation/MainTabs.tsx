@@ -1,0 +1,57 @@
+import { Feather } from '@expo/vector-icons';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import type { ComponentProps } from 'react';
+
+import { HomeScreen } from '../../features/countries/screens/HomeScreen';
+import { FavouritesScreen } from '../../features/favourites/screens/FavouritesScreen';
+import { ProfileScreen } from '../../features/profile/screens/ProfileScreen';
+import { useAppSelector } from '../hooks';
+import type { HomeStackParamList, TabParamList } from './types';
+
+const HomeStack = createNativeStackNavigator<HomeStackParamList>();
+const Tab = createBottomTabNavigator<TabParamList>();
+
+function HomeNavigator() {
+  const firstName = useAppSelector((state) => state.auth.user?.firstName);
+
+  return (
+    <HomeStack.Navigator>
+      <HomeStack.Screen
+        name="Countries"
+        component={HomeScreen}
+        options={{ title: `Hi, ${firstName ?? 'traveller'}` }}
+      />
+    </HomeStack.Navigator>
+  );
+}
+
+type IconProps = { color: ComponentProps<typeof Feather>['color']; size: number };
+
+function tabIcon(name: keyof typeof Feather.glyphMap) {
+  return function TabIcon({ color, size }: IconProps) {
+    return <Feather name={name} color={color} size={size} />;
+  };
+}
+
+export function MainTabs() {
+  return (
+    <Tab.Navigator>
+      <Tab.Screen
+        name="HomeTab"
+        component={HomeNavigator}
+        options={{ title: 'Home', headerShown: false, tabBarIcon: tabIcon('home') }}
+      />
+      <Tab.Screen
+        name="Favourites"
+        component={FavouritesScreen}
+        options={{ tabBarIcon: tabIcon('heart') }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ProfileScreen}
+        options={{ tabBarIcon: tabIcon('user') }}
+      />
+    </Tab.Navigator>
+  );
+}
