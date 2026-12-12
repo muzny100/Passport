@@ -21,6 +21,9 @@ export const rememberLink = (url: string) => {
   pendingUrl = url;
 };
 
+/** Expo Go links look like exp://host/--/country/LKA; this gives them the app's own form. */
+export const normalizeLink = (url: string) => url.replace(/^exps?:\/\/.*?\/--\//, 'passport://');
+
 /** Returns the link that launched or woke the app, and only once. */
 export async function takeInitialLink(): Promise<string | null> {
   if (!launchUrlRead) {
@@ -29,11 +32,15 @@ export async function takeInitialLink(): Promise<string | null> {
   }
   const url = pendingUrl;
   pendingUrl = null;
-  return url;
+  return url && normalizeLink(url);
 }
 
 export const linking: LinkingOptions<TabParamList> = {
-  prefixes: [Linking.createURL('/'), 'passport://'],
+  prefixes: ['passport://'],
   config: linkingConfig,
   getInitialURL: takeInitialLink,
+  subscribe: (listener) => {
+    const subscription = Linking.addEventListener('url', ({ url }) => listener(normalizeLink(url)));
+    return () => subscription.remove();
+  },
 };
