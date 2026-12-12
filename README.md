@@ -5,13 +5,19 @@ IN3210 Assignment 2, index 234133X: **Travel & Countries** domain with the **Sha
 
 ## Screenshots
 
-| Login | Home | Details |
+| Welcome | Login | Home |
 |---|---|---|
-| <img src="docs/screenshots/login.png" width="240"> | <img src="docs/screenshots/home.png" width="240"> | <img src="docs/screenshots/details.png" width="240"> |
+| <img src="docs/screenshots/welcome.png" width="240"> | <img src="docs/screenshots/login.png" width="240"> | <img src="docs/screenshots/home.png" width="240"> |
 
-| Favourites | Twist: share | Dark mode |
+| Details | Favourites | Twist: share |
 |---|---|---|
-| <img src="docs/screenshots/favourites.png" width="240"> | <img src="docs/screenshots/share.png" width="240"> | <img src="docs/screenshots/dark-mode.png" width="240"> |
+| <img src="docs/screenshots/details.png" width="240"> | <img src="docs/screenshots/favourites.png" width="240"> | <img src="docs/screenshots/share.png" width="240"> |
+
+| Currency | Profile with dark mode on |   |
+|---|---|---|
+| <img src="docs/screenshots/currency.png" width="240"> | <img src="docs/screenshots/profile.png" width="240"> |  |
+
+The screens above are in dark mode. Light mode is the default.
 
 ## Features
 
