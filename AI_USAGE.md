@@ -27,7 +27,7 @@ emulator, reported what was wrong or missing, and only then had it pushed to Git
 - Writing the code and Jest tests
 - Replacing the REST Countries API when it turned out to be shut down
 - Drawing the logo, collecting the place photos and taking screenshots
-- Writing the README and this log
+- Writing the README, including the Key decisions section, and this log
 
 ## Cases where I corrected or changed the AI output, and why
 

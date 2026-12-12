@@ -210,26 +210,43 @@ The file is written to `android/app/build/outputs/apk/release/app-release.apk`.
 
 ## Key decisions
 
-_Draft: to be rewritten in my own words before submission._
+- **Why RTK Query instead of hand-written thunks?**
+  - Most of the async work here is fetching data: login, the country list, one country and the
+    currency rates. With thunks, each of these would need its own loading, success and error
+    reducers. RTK Query gives `isLoading`, `error` and `refetch` directly, which drive the loading
+    screens and the Retry buttons. It also caches the country list, so the currency tab reuses it
+    without a second download. Plain slices are kept for what does not come from a server: the
+    session, favourites and the theme.
 
-- **Why RTK Query over manual thunks?**
-  - Most of the async work is fetching data. With thunks, every endpoint would need its own
-    loading, error and success handling. RTK Query provides these and `refetch`, which the
-    loading, retry and empty states use directly. The country list is also cached and reused by
-    the currency tab.
-- **Why feature-based folders?**
-  - Everything for one feature (screens, API, slice, tests) sits together, so it can be changed
-    without touching the others. Only reused code goes in `shared/`.
-- **How does the twist work end to end?**
-  - Share builds `passport://country/<code>` and opens the system share sheet. React Navigation
-    maps the path to Details, which receives only the code and loads its own data. If nobody is
-    signed in, the link is kept and opened after login.
-- **Why is the token in secure storage and favourites in AsyncStorage?**
-  - The token is sensitive and the brief rules out AsyncStorage for it. Favourites are not
-    sensitive and only need to survive restarts.
+- **Why a feature-based folder structure?**
+  - Each feature (`auth`, `countries`, `favourites`, `currency`, `profile`) keeps its screens,
+    API, state and tests together. A change to one feature stays in one folder. Only things used
+    by several features, such as the theme, buttons and state views, go in `shared/`.
+
+- **How does the share and deep link twist work from end to end?**
+  - Share on the Details screen builds `passport://country/<code>` and opens the system share
+    sheet. `app.json` declares the `passport` scheme, and the React Navigation linking config maps
+    `country/:countryCode` to Details with the list underneath, so Back works. Details receives
+    only the code and loads the country itself, so it works the same from the list, favourites or
+    a link. If nobody is signed in, the link is remembered and opened after login. An unknown code
+    shows "Country not found".
+
+- **Why is the token in secure storage but favourites in AsyncStorage?**
+  - The token is sensitive, so it goes in `expo-secure-store`, which is backed by the Android
+    Keystore and the iOS Keychain. The brief does not accept AsyncStorage for tokens. Favourites
+    and the dark mode choice are not sensitive and only need to survive a restart, so
+    AsyncStorage is enough.
+
+- **Why countries.dev instead of REST Countries?**
+  - REST Countries' free API has been shut down and its replacement needs a key that would have
+    to be shipped inside the app. countries.dev needs no key and returns the same kind of data.
+    The response is converted in one mapper file, so changing the source again would not touch
+    the screens.
+
 - **Why Expo?**
-  - It allowed quick testing in Expo Go on a slow connection. The trade-off is that `passport://`
-    links work only in a full build.
+  - Expo Go allowed quick testing on an emulator without a native build, which mattered on a slow
+    connection. The trade-off is that `passport://` links only work in a full build, so one was
+    made to test the twist.
 
 ---
 
