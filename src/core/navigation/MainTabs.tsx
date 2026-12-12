@@ -9,9 +9,10 @@ import { ConverterScreen } from '../../features/currency/screens/ConverterScreen
 import { FavouritesScreen } from '../../features/favourites/screens/FavouritesScreen';
 import { ProfileScreen } from '../../features/profile/screens/ProfileScreen';
 import { useAppSelector } from '../hooks';
-import type { HomeStackParamList, TabParamList } from './types';
+import type { FavouritesStackParamList, HomeStackParamList, TabParamList } from './types';
 
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
+const FavouritesStack = createNativeStackNavigator<FavouritesStackParamList>();
 const Tab = createBottomTabNavigator<TabParamList>();
 
 function HomeNavigator() {
@@ -26,6 +27,19 @@ function HomeNavigator() {
       />
       <HomeStack.Screen name="CountryDetails" component={CountryDetailsScreen} />
     </HomeStack.Navigator>
+  );
+}
+
+function FavouritesNavigator() {
+  return (
+    <FavouritesStack.Navigator>
+      <FavouritesStack.Screen
+        name="FavouritesList"
+        component={FavouritesScreen}
+        options={{ title: 'Favourites' }}
+      />
+      <FavouritesStack.Screen name="CountryDetails" component={CountryDetailsScreen} />
+    </FavouritesStack.Navigator>
   );
 }
 
@@ -47,8 +61,8 @@ export function MainTabs() {
       />
       <Tab.Screen
         name="Favourites"
-        component={FavouritesScreen}
-        options={{ tabBarIcon: tabIcon('heart') }}
+        component={FavouritesNavigator}
+        options={{ headerShown: false, tabBarIcon: tabIcon('heart') }}
       />
       <Tab.Screen
         name="Converter"

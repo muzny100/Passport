@@ -3,15 +3,16 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useEffect } from 'react';
 import { Image, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import type { HomeStackParamList } from '../../../core/navigation/types';
+import type { DetailsParamList } from '../../../core/navigation/types';
 import { Loading } from '../../../shared/components/Loading';
 import { StateView } from '../../../shared/components/StateView';
 import { MAX_CONTENT_WIDTH, useTheme } from '../../../shared/theme';
 import { getErrorMessage } from '../../../shared/utils/getErrorMessage';
+import { FavouriteButton } from '../../favourites/components/FavouriteButton';
 import { InfoRow } from '../components/InfoRow';
 import { useGetCountryQuery } from '../countriesApi';
 
-type Props = NativeStackScreenProps<HomeStackParamList, 'CountryDetails'>;
+type Props = NativeStackScreenProps<DetailsParamList, 'CountryDetails'>;
 
 export function CountryDetailsScreen({ navigation, route }: Props) {
   const { colors, radius, spacing, typography } = useTheme();
@@ -19,8 +20,17 @@ export function CountryDetailsScreen({ navigation, route }: Props) {
   const { data, error, isLoading, isFetching, refetch } = useGetCountryQuery(countryCode);
 
   useEffect(() => {
-    navigation.setOptions({ title: data?.name ?? 'Country' });
-  }, [navigation, data?.name]);
+    navigation.setOptions({
+      title: data?.name ?? 'Country',
+      headerRight: data
+        ? () => (
+            <View style={styles.actions}>
+              <FavouriteButton country={data} />
+            </View>
+          )
+        : undefined,
+    });
+  }, [navigation, data]);
 
   if (isLoading) {
     return <Loading label="Loading country" />;
@@ -103,6 +113,7 @@ export function CountryDetailsScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
+  actions: { flexDirection: 'row' },
   content: { alignItems: 'center' },
   column: { width: '100%', maxWidth: MAX_CONTENT_WIDTH },
   flag: { width: '100%', aspectRatio: 1.8 },

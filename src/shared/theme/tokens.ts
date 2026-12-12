@@ -7,6 +7,7 @@ export const colors = {
   onPrimary: '#FFFFFF',
   border: '#D9DDE8',
   danger: '#C62828',
+  dangerSoft: '#FDE7E7',
   success: '#1B7F4B',
 };
 
