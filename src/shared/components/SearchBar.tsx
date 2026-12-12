@@ -3,9 +3,14 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { MIN_TOUCH, useTheme } from '../theme';
 
-type Props = { value: string; onChangeText: (value: string) => void; placeholder: string };
+type Props = {
+  value: string;
+  onChangeText: (value: string) => void;
+  placeholder: string;
+  glass?: boolean;
+};
 
-export function SearchBar({ value, onChangeText, placeholder }: Props) {
+export function SearchBar({ value, onChangeText, placeholder, glass }: Props) {
   const { colors, radius, spacing, typography } = useTheme();
 
   return (
@@ -13,9 +18,9 @@ export function SearchBar({ value, onChangeText, placeholder }: Props) {
       style={[
         styles.row,
         {
-          backgroundColor: colors.surface,
-          borderColor: colors.border,
-          borderRadius: radius.md,
+          backgroundColor: glass ? colors.glass : colors.surface,
+          borderColor: glass ? colors.glassBorder : colors.border,
+          borderRadius: glass ? radius.lg : radius.md,
           paddingLeft: spacing.md,
         },
       ]}

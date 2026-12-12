@@ -4,6 +4,7 @@ import { FlatList, RefreshControl, StyleSheet, useWindowDimensions, View } from 
 
 import type { HomeStackParamList } from '../../../core/navigation/types';
 import { Loading } from '../../../shared/components/Loading';
+import { GlassBackground } from '../../../shared/components/GlassBackground';
 import { SearchBar } from '../../../shared/components/SearchBar';
 import { StateView } from '../../../shared/components/StateView';
 import { useTheme } from '../../../shared/theme';
@@ -51,9 +52,10 @@ export function HomeScreen({ navigation }: Props) {
   }
 
   return (
-    <View style={[styles.fill, { backgroundColor: colors.background }]}>
+    <GlassBackground>
       <View style={{ padding: spacing.md, paddingBottom: spacing.sm }}>
         <SearchBar
+          glass
           value={search}
           onChangeText={setSearch}
           placeholder="Search by country or capital"
@@ -92,11 +94,10 @@ export function HomeScreen({ navigation }: Props) {
           />
         }
       />
-    </View>
+    </GlassBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1 },
   list: { flexGrow: 1 },
 });

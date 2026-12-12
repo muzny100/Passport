@@ -15,9 +15,9 @@ function Card({ country, onPress }: Props) {
       style={[
         styles.card,
         {
-          backgroundColor: colors.surface,
-          borderColor: colors.border,
-          borderRadius: radius.md,
+          backgroundColor: colors.glass,
+          borderColor: colors.glassBorder,
+          borderRadius: radius.lg,
           paddingRight: spacing.sm,
         },
       ]}

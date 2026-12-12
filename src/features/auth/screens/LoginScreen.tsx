@@ -1,46 +1,30 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Image, StyleSheet, Text } from 'react-native';
 
-import { useAppDispatch } from '../../../core/hooks';
 import type { AuthStackParamList } from '../../../core/navigation/types';
 import { Button } from '../../../shared/components/Button';
 import { FormScreen } from '../../../shared/components/FormScreen';
 import { Notice } from '../../../shared/components/Notice';
 import { useTheme } from '../../../shared/theme';
-import { getErrorMessage } from '../../../shared/utils/getErrorMessage';
-import { useLoginMutation } from '../authApi';
 import { FormInput } from '../components/FormInput';
+import { AUTH_PHOTO } from '../authPhoto';
 import { DEMO_ACCOUNT } from '../demoAccount';
 import { loginSchema, type LoginValues } from '../schemas';
-import { signIn } from '../thunks';
+import { useSignIn } from '../useSignIn';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 
 export function LoginScreen({ navigation, route }: Props) {
   const { colors, typography } = useTheme();
-  const dispatch = useAppDispatch();
-  const [login, { isLoading }] = useLoginMutation();
-  const [error, setError] = useState<string | null>(null);
+  const { submit, isLoading, error } = useSignIn();
   const { control, handleSubmit, setValue } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { username: '', password: '' },
   });
 
-  const onSubmit = handleSubmit(async (values) => {
-    setError(null);
-    try {
-      const { accessToken, id, username, firstName, lastName, email } =
-        await login(values).unwrap();
-      const user = { id, username, firstName, lastName, email };
-      await dispatch(signIn({ token: accessToken, user }));
-    } catch (caught) {
-      const rejected = (caught as { status?: unknown }).status === 400;
-      setError(rejected ? 'Incorrect username or password.' : getErrorMessage(caught));
-    }
-  });
+  const onSubmit = handleSubmit(submit);
 
   const signInWithDemo = () => {
     setValue('username', DEMO_ACCOUNT.username);
@@ -49,7 +33,7 @@ export function LoginScreen({ navigation, route }: Props) {
   };
 
   return (
-    <FormScreen>
+    <FormScreen photo={AUTH_PHOTO}>
       <Image
         source={require('../../../../assets/logo.png')}
         style={styles.logo}

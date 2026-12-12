@@ -1,4 +1,8 @@
 export const lightColors = {
+  glass: 'rgba(255,255,255,0.68)',
+  glassBorder: 'rgba(255,255,255,0.9)',
+  wash: 'rgba(214,228,250,0.35)',
+  onPhoto: '#FFFFFF',
   background: '#F6F7FB',
   surface: '#FFFFFF',
   text: '#141824',
@@ -14,6 +18,10 @@ export const lightColors = {
 export type ThemeColors = typeof lightColors;
 
 export const darkColors: ThemeColors = {
+  glass: 'rgba(22,28,48,0.66)',
+  glassBorder: 'rgba(255,255,255,0.16)',
+  wash: 'rgba(6,10,22,0.55)',
+  onPhoto: '#FFFFFF',
   background: '#0E1220',
   surface: '#171D2F',
   text: '#F1F3FA',
@@ -31,6 +39,7 @@ export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
 export const radius = { md: 12, lg: 20 } as const;
 
 export const typography = {
+  hero: { fontSize: 38, fontWeight: '900', lineHeight: 44 },
   title: { fontSize: 28, fontWeight: '700' },
   heading: { fontSize: 20, fontWeight: '600' },
   body: { fontSize: 16, fontWeight: '400' },

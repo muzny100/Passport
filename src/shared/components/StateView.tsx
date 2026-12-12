@@ -17,12 +17,7 @@ export function StateView({ icon, title, message, actionLabel, onAction }: Props
   const { colors, spacing, typography } = useTheme();
 
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: colors.background, gap: spacing.sm, padding: spacing.lg },
-      ]}
-    >
+    <View style={[styles.container, { gap: spacing.sm, padding: spacing.lg }]}>
       <Feather name={icon} size={48} color={colors.textMuted} />
       <Text style={[typography.heading, styles.center, { color: colors.text }]}>{title}</Text>
       <Text style={[typography.body, styles.center, { color: colors.textMuted }]}>{message}</Text>

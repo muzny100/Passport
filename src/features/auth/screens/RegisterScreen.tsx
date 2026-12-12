@@ -11,6 +11,7 @@ import { Notice } from '../../../shared/components/Notice';
 import { useTheme } from '../../../shared/theme';
 import { getErrorMessage } from '../../../shared/utils/getErrorMessage';
 import { useRegisterMutation } from '../authApi';
+import { AUTH_PHOTO } from '../authPhoto';
 import { FormInput } from '../components/FormInput';
 import { registerSchema, type RegisterValues } from '../schemas';
 
@@ -44,7 +45,7 @@ export function RegisterScreen({ navigation }: Props) {
   });
 
   return (
-    <FormScreen edges={['bottom', 'left', 'right']}>
+    <FormScreen photo={AUTH_PHOTO} edges={['bottom', 'left', 'right']}>
       <Notice
         title="Demo sign-up"
         message="Accounts made here are not saved, so please do not use a real password."

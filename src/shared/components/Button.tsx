@@ -6,7 +6,7 @@ import { MIN_TOUCH, useTheme } from '../theme';
 type Props = {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'link' | 'danger';
+  variant?: 'primary' | 'link' | 'danger' | 'outline';
   icon?: keyof typeof Feather.glyphMap;
   loading?: boolean;
   testID?: string;
@@ -14,10 +14,18 @@ type Props = {
 
 export function Button({ label, onPress, variant = 'primary', icon, loading, testID }: Props) {
   const { colors, radius, spacing, typography } = useTheme();
-  const background = { primary: colors.primary, danger: colors.danger, link: 'transparent' }[
-    variant
-  ];
-  const foreground = variant === 'link' ? colors.primary : colors.onPrimary;
+  const background = {
+    primary: colors.primary,
+    danger: colors.danger,
+    link: 'transparent',
+    outline: 'transparent',
+  }[variant];
+  const foreground = {
+    primary: colors.onPrimary,
+    danger: colors.onPrimary,
+    link: colors.primary,
+    outline: colors.onPhoto,
+  }[variant];
 
   return (
     <Pressable
@@ -28,6 +36,7 @@ export function Button({ label, onPress, variant = 'primary', icon, loading, tes
       testID={testID}
       style={({ pressed }) => [
         styles.base,
+        variant === 'outline' && { borderWidth: 1.5, borderColor: colors.onPhoto },
         {
           backgroundColor: background,
           borderRadius: radius.md,

@@ -11,8 +11,10 @@ import { MAX_CONTENT_WIDTH, useTheme } from '../../../shared/theme';
 import { getErrorMessage } from '../../../shared/utils/getErrorMessage';
 import { FavouriteButton } from '../../favourites/components/FavouriteButton';
 import { InfoRow } from '../components/InfoRow';
+import { PlacesHero } from '../components/PlacesHero';
 import { useGetCountryQuery } from '../countriesApi';
 import { countryLink } from '../links';
+import { getPlaces } from '../places';
 import type { CountryDetails } from '../types';
 
 type Props = NativeStackScreenProps<DetailsParamList, 'CountryDetails'>;
@@ -51,10 +53,12 @@ export function CountryDetailsScreen({ navigation, route }: Props) {
     );
   }
 
+  const places = getPlaces(data.code);
+
   return (
     <ScrollView
       style={{ backgroundColor: colors.background }}
-      contentContainerStyle={[styles.content, { padding: spacing.md }]}
+      contentContainerStyle={[styles.content, { paddingBottom: spacing.md }]}
       refreshControl={
         <RefreshControl
           refreshing={isFetching}
@@ -64,15 +68,23 @@ export function CountryDetailsScreen({ navigation, route }: Props) {
       }
     >
       <View style={[styles.column, { gap: spacing.md }]}>
-        <Image
-          accessibilityLabel={`Flag of ${data.name}`}
-          source={{ uri: data.flagUrl }}
-          resizeMode="contain"
-          style={styles.flag}
-        />
-        <View style={styles.titleRow}>
+        {places.length > 0 ? (
+          <PlacesHero key={data.code} places={places} />
+        ) : (
+          <Image source={{ uri: data.flagUrl }} resizeMode="contain" style={styles.flag} />
+        )}
+        <View style={[styles.titleRow, { paddingHorizontal: spacing.md }]}>
           <View style={[styles.titleText, { gap: spacing.xs }]}>
-            <Text style={[typography.title, { color: colors.text }]}>{data.name}</Text>
+            <View style={[styles.nameRow, { gap: spacing.sm }]}>
+              <Text style={[typography.title, styles.name, { color: colors.text }]}>
+                {data.name}
+              </Text>
+              <Image
+                accessibilityLabel={`Flag of ${data.name}`}
+                source={{ uri: data.flagUrl }}
+                style={[styles.smallFlag, { borderColor: colors.border }]}
+              />
+            </View>
             {data.nativeName ? (
               <Text style={[typography.body, { color: colors.textMuted }]}>{data.nativeName}</Text>
             ) : null}
@@ -87,6 +99,7 @@ export function CountryDetailsScreen({ navigation, route }: Props) {
               backgroundColor: colors.surface,
               borderColor: colors.border,
               borderRadius: radius.md,
+              marginHorizontal: spacing.md,
               paddingHorizontal: spacing.md,
             },
           ]}
@@ -119,6 +132,9 @@ export function CountryDetailsScreen({ navigation, route }: Props) {
 const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center' },
   titleText: { flex: 1 },
+  nameRow: { flexDirection: 'row', alignItems: 'center' },
+  name: { flexShrink: 1 },
+  smallFlag: { width: 48, height: 32, borderRadius: 4, borderWidth: StyleSheet.hairlineWidth },
   content: { alignItems: 'center' },
   column: { width: '100%', maxWidth: MAX_CONTENT_WIDTH },
   flag: { width: '100%', aspectRatio: 1.8 },

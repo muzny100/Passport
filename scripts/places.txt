@@ -1,0 +1,250 @@
+AFG|Band-e Amir National Park|Blue Mosque, Mazar-i-Sharif
+ALA|Kastelholm Castle|Mariehamn
+ALB|Berat|Gjirokastër
+DZA|Timgad|Tassili n'Ajjer
+ASM|Ofu-Olosega|Pago Pago
+AND|Vall del Madriu-Perafita-Claror|Andorra la Vella
+AGO|Kalandula Falls|Miradouro da Lua
+AIA|Shoal Bay, Anguilla|Sandy Ground, Anguilla
+ATA|Lemaire Channel|Mount Erebus
+ATG|Nelson's Dockyard|Shirley Heights
+ARG|Iguazu Falls|Perito Moreno Glacier
+ARM|Khor Virap|Tatev Monastery
+ABW|Eagle Beach|Arikok National Park
+AUS|Sydney Opera House|Uluru
+AUT|Hallstatt|Schönbrunn Palace
+AZE|Flame Towers|Maiden Tower (Baku)
+BHS|Exuma|Dean's Blue Hole
+BHR|Qal'at al-Bahrain|Bahrain World Trade Center
+BGD|Sundarbans|Sixty Dome Mosque
+BRB|Bathsheba, Barbados|Harrison's Cave
+BLR|Mir Castle Complex|Nesvizh Castle
+BEL|Grand-Place|Bruges
+BLZ|Great Blue Hole|Xunantunich
+BEN|Ganvie|Royal Palaces of Abomey
+BMU|Horseshoe Bay, Bermuda|Gibbs Hill Lighthouse
+BTN|Paro Taktsang|Punakha Dzong
+BOL|Salar de Uyuni|Tiwanaku
+BES|Washington Slagbaai National Park|Mount Scenery
+BIH|Stari Most|Kravica
+BWA|Okavango Delta|Makgadikgadi Pan
+BVT|Bouvet Island|Olavtoppen
+BRA|Christ the Redeemer (statue)|Sugarloaf Mountain
+IOT|Diego Garcia|Chagos Archipelago
+UMI|Wake Island|Midway Atoll
+VGB|The Baths (British Virgin Islands)|Jost Van Dyke
+VIR|Trunk Bay|Charlotte Amalie, U.S. Virgin Islands
+BRN|Omar Ali Saifuddien Mosque|Kampong Ayer
+BGR|Rila Monastery|Alexander Nevsky Cathedral, Sofia
+BFA|Great Mosque of Bobo-Dioulasso|Cascades de Karfiguéla
+BDI|Lake Tanganyika|Gishora
+KHM|Angkor Wat|Bayon
+CMR|Mount Cameroon|Rhumsiki
+CAN|Moraine Lake|Niagara Falls
+CPV|Pico do Fogo|Santa Maria, Cape Verde
+CYM|Seven Mile Beach, Grand Cayman|Stingray City, Grand Cayman
+CAF|Boali Falls|Dzanga-Sangha Special Reserve
+TCD|Ennedi Plateau|Lakes of Ounianga
+CHL|Torres del Paine National Park|Moai
+CHN|Great Wall of China|Forbidden City
+CXR|Christmas Island National Park|Flying Fish Cove
+CCK|Cocos (Keeling) Islands|West Island, Cocos (Keeling) Islands
+COL|Cartagena, Colombia|Cocora valley
+COM|Mount Karthala|Moroni, Comoros
+COG|Odzala-Kokoua National Park|Brazzaville
+COD|Mount Nyiragongo|Virunga National Park
+COK|Aitutaki|Rarotonga
+CRI|Arenal Volcano|Manuel Antonio National Park
+HRV|Dubrovnik|Plitvice Lakes National Park
+CUB|Old Havana|Viñales Valley
+CUW|Willemstad|Queen Emma Bridge
+CYP|Petra tou Romiou|Kourion
+CZE|Charles Bridge|Český Krumlov
+DNK|Nyhavn|Kronborg
+DJI|Lake Assal (Djibouti)|Lake Abbe
+DMA|Boiling Lake|Trafalgar Falls
+DOM|Ciudad Colonial (Santo Domingo)|Punta Cana
+ECU|Cotopaxi|Galápagos Islands
+EGY|Giza pyramid complex|Abu Simbel
+SLV|Santa Ana Volcano|Joya de Cerén
+GNQ|Pico Basilé|Malabo
+ERI|Asmara|Dahlak Archipelago
+EST|Tallinn|Lahemaa National Park
+ETH|Church of Saint George, Lalibela|Simien Mountains National Park
+FLK|Stanley, Falkland Islands|Volunteer Point
+FRO|Múlafossur|Sørvágsvatn
+FJI|Yasawa Islands|Sigatoka Sand Dunes
+FIN|Suomenlinna|Olavinlinna
+FRA|Eiffel Tower|Mont-Saint-Michel
+GUF|Devil's Island|Guiana Space Centre
+PYF|Bora Bora|Moorea
+ATF|Kerguelen Islands|Crozet Islands
+GAB|Loango National Park|Lopé National Park
+GMB|Senegambian stone circles|Kunta Kinteh Island
+GEO|Gergeti Trinity Church|Vardzia
+DEU|Neuschwanstein Castle|Brandenburg Gate
+GHA|Cape Coast Castle|Kakum National Park
+GIB|Rock of Gibraltar|Europa Point
+GRC|Parthenon|Santorini
+GRL|Ilulissat Icefjord|Nuuk
+GRD|Grand Anse Beach|St. George's, Grenada
+GLP|La Grande Soufrière|Les Saintes
+GUM|Tumon, Guam|Two Lovers Point
+GTM|Tikal|Lake Atitlán
+GGY|Castle Cornet|Saint Peter Port
+GIN|Fouta Djallon|Îles de Los
+GNB|Bijagós Archipelago|Bissau
+GUY|Kaieteur Falls|St. George's Cathedral, Georgetown
+HTI|Citadelle Laferrière|Sans-Souci Palace
+HMD|Big Ben (Heard Island)|Heard Island and McDonald Islands
+VAT|St. Peter's Basilica|Sistine Chapel
+HND|Copán|Roatán
+HUN|Hungarian Parliament Building|Fisherman's Bastion
+HKG|Victoria Harbour|Tian Tan Buddha
+ISL|Skógafoss|Kirkjufell
+IND|Taj Mahal|Hawa Mahal
+IDN|Borobudur|Mount Bromo
+CIV|Basilica of Our Lady of Peace|Grand-Bassam
+IRN|Persepolis|Naqsh-e Jahan Square
+IRQ|Great Ziggurat of Ur|Erbil Citadel
+IRL|Cliffs of Moher|Rock of Cashel
+IMN|Peel Castle|Laxey Wheel
+ISR|Masada|Bahá'í gardens
+ITA|Colosseum|Venice
+JAM|Dunn's River Falls|Blue Mountains (Jamaica)
+JPN|Mount Fuji|Fushimi Inari-taisha
+JEY|Mont Orgueil|La Corbière
+JOR|Petra|Wadi Rum
+KAZ|Charyn Canyon|Baiterek Tower
+KEN|Maasai Mara|Amboseli National Park
+KIR|Kiritimati|Tarawa
+KWT|Kuwait Towers|Grand Mosque (Kuwait)
+KGZ|Song-Köl|Issyk-Kul
+LAO|Kuang Si Falls|Pha That Luang
+LVA|House of the Blackheads (Riga)|Turaida Castle
+LBN|Baalbek|Pigeon Rocks
+LSO|Maletsunyane Falls|Sani Pass
+LBR|Sapo National Park|Monrovia
+LBY|Leptis Magna|Ghadames
+LIE|Vaduz Castle|Gutenberg Castle
+LTU|Trakai Island Castle|Hill of Crosses
+LUX|Vianden Castle|Luxembourg City
+MAC|Ruins of Saint Paul's|Macau Tower
+MKD|Church of Saint John at Kaneo|Matka Canyon
+MDG|Avenue of the Baobabs|Tsingy de Bemaraha Strict Nature Reserve
+MWI|Lake Malawi|Mount Mulanje
+MYS|Petronas Towers|Mount Kinabalu
+MDV|Malé|Maafushi
+MLI|Great Mosque of Djenné|Bandiagara Escarpment
+MLT|Valletta|Blue Lagoon (Malta)
+MHL|Majuro|Bikini Atoll
+MTQ|Mount Pelée|Les Anses-d'Arlet
+MRT|Chinguetti|Richat Structure
+MUS|Le Morne Brabant|Seven Coloured Earths
+MYT|Mount Choungui|Mayotte
+MEX|Chichen Itza|Teotihuacan
+FSM|Nan Madol|Chuuk Lagoon
+MDA|Orheiul Vechi|Soroca Fort
+MCO|Monte Carlo Casino|Prince's Palace of Monaco
+MNG|Gobi Desert|Equestrian statue of Genghis Khan
+MNE|Sveti Stefan|Bay of Kotor
+MSR|Soufrière Hills|Plymouth, Montserrat
+MAR|Chefchaouen|Aït Benhaddou
+MOZ|Bazaruto Archipelago|Island of Mozambique
+MMR|Shwedagon Pagoda|Bagan
+NAM|Sossusvlei|Fish River Canyon
+NRU|Anibare Bay|Buada Lagoon
+NPL|Mount Everest|Boudha Stupa
+NLD|Kinderdijk|Canals of Amsterdam
+NCL|Île des Pins (New Caledonia)|Nouméa
+NZL|Milford Sound|Hobbiton Movie Set
+NIC|Granada, Nicaragua|Ometepe
+NER|Agadez|Aïr Mountains
+NGA|Zuma Rock|Olumo Rock
+NIU|Alofi|Niue
+NFK|Kingston, Norfolk Island|Norfolk Island National Park
+PRK|Juche Tower|Paektu Mountain
+MNP|Saipan|Managaha
+NOR|Geirangerfjord|Preikestolen
+OMN|Sultan Qaboos Grand Mosque|Wadi Shab
+PAK|Badshahi Mosque|Hunza Valley
+PLW|Rock Islands|Jellyfish Lake
+PSE|Dome of the Rock|Church of the Nativity
+PAN|Panama Canal|San Blas Islands
+PNG|Mount Tavurvur|Kokoda Track
+PRY|Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue|Palacio de los López
+PER|Machu Picchu|Vinicunca
+PHL|Chocolate Hills|El Nido, Palawan
+PCN|Adamstown, Pitcairn Islands|Henderson Island (Pitcairn Islands)
+POL|Wawel Castle|Morskie Oko
+PRT|Belém Tower|Pena Palace
+PRI|Castillo San Felipe del Morro|El Yunque National Forest
+QAT|Museum of Islamic Art, Doha|The Pearl Island
+UNK|Prizren|Visoki Dečani
+REU|Piton de la Fournaise|Cirque de Mafate
+ROU|Bran Castle|Peleș Castle
+RUS|Saint Basil's Cathedral|Lake Baikal
+RWA|Volcanoes National Park|Lake Kivu
+BLM|Gustavia, Saint Barthélemy|Saint Barthélemy
+SHN|Jamestown, Saint Helena|Jacob's Ladder (Saint Helena)
+KNA|Brimstone Hill Fortress National Park|Nevis Peak
+LCA|Pitons (Saint Lucia)|Marigot Bay
+MAF|Marigot, Saint Martin|Pic Paradis
+SPM|Saint-Pierre, Saint Pierre and Miquelon|Miquelon-Langlade
+VCT|Tobago Cays|La Soufrière (volcano)
+WSM|To-Sua Ocean Trench|Apia
+SMR|Guaita|Cesta
+STP|Pico Cão Grande|São Tomé
+SAU|Hegra (Mada'in Salih)|Kingdom Centre
+SGP|Marina Bay Sands|Gardens by the Bay
+SEN|African Renaissance Monument|Lake Retba
+SRB|Church of Saint Sava|Belgrade Fortress
+SYC|Anse Source d'Argent|Vallée de Mai
+SLE|River Number Two|Freetown
+SXM|Maho Beach|Philipsburg, Sint Maarten
+SVK|Bratislava Castle|Spiš Castle
+SVN|Lake Bled|Predjama Castle
+SLB|Marovo Lagoon|Honiara
+SOM|Laas Geel|Mogadishu
+ZAF|Table Mountain|Blyde River Canyon
+SGS|Grytviken|South Georgia Island
+KOR|Gyeongbokgung|Seongsan Ilchulbong
+ESP|Sagrada Família|Alhambra
+LKA|Sigiriya|Nine Arch Bridge
+SDN|Nubian pyramids|Jebel Barkal
+SSD|Boma National Park|Juba
+SUR|Paramaribo|Central Suriname Nature Reserve
+SJM|Longyearbyen|Beerenberg
+SWZ|Mlilwane Wildlife Sanctuary|Sibebe
+SWE|Gamla stan|Visby
+CHE|Matterhorn|Chapel Bridge
+SYR|Palmyra|Krak des Chevaliers
+TWN|Taipei 101|Sun Moon Lake
+TJK|Iskanderkul|Pamir Highway
+TZA|Mount Kilimanjaro|Serengeti National Park
+THA|Wat Arun|Phi Phi Islands
+TLS|Cristo Rei of Dili|Atauro Island
+TGO|Koutammakou|Lake Togo
+TKL|Atafu|Nukunonu
+TON|Haʻamonga ʻa Maui|Nukuʻalofa
+TTO|Maracas Beach|Pigeon Point, Tobago
+TUN|Amphitheatre of El Jem|Sidi Bou Said
+TUR|Hagia Sophia|Cappadocia
+TKM|Darvaza gas crater|Merv
+TCA|Grace Bay|Cockburn Town
+TUV|Funafuti|Nanumea
+UGA|Murchison Falls|Bwindi Impenetrable National Park
+UKR|Kyiv Pechersk Lavra|Swallow's Nest
+ARE|Burj Khalifa|Sheikh Zayed Grand Mosque
+GBR|Big Ben|Stonehenge
+USA|Statue of Liberty|Grand Canyon
+URY|Colonia del Sacramento|Punta del Este
+UZB|Registan|Itchan Kala
+VUT|Mount Yasur|Champagne Beach
+VEN|Angel Falls|Mount Roraima
+VNM|Hạ Long Bay|Hội An
+WLF|Mata Utu|Futuna Island (Wallis and Futuna)
+ESH|Dakhla, Western Sahara|Laayoune
+YEM|Socotra|Old City of Sanaa
+ZMB|Victoria Falls|South Luangwa National Park
+ZWE|Great Zimbabwe|Matobo National Park
