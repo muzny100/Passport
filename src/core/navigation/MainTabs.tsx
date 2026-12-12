@@ -5,6 +5,7 @@ import type { ComponentProps } from 'react';
 
 import { CountryDetailsScreen } from '../../features/countries/screens/CountryDetailsScreen';
 import { HomeScreen } from '../../features/countries/screens/HomeScreen';
+import { ConverterScreen } from '../../features/currency/screens/ConverterScreen';
 import { FavouritesScreen } from '../../features/favourites/screens/FavouritesScreen';
 import { ProfileScreen } from '../../features/profile/screens/ProfileScreen';
 import { useAppSelector } from '../hooks';
@@ -48,6 +49,11 @@ export function MainTabs() {
         name="Favourites"
         component={FavouritesScreen}
         options={{ tabBarIcon: tabIcon('heart') }}
+      />
+      <Tab.Screen
+        name="Converter"
+        component={ConverterScreen}
+        options={{ title: 'Currency', tabBarIcon: tabIcon('repeat') }}
       />
       <Tab.Screen
         name="Profile"

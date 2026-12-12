@@ -11,5 +11,6 @@ export type HomeStackParamList = {
 export type TabParamList = {
   HomeTab: undefined;
   Favourites: undefined;
+  Converter: undefined;
   Profile: undefined;
 };
