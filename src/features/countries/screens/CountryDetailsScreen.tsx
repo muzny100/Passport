@@ -29,18 +29,8 @@ export function CountryDetailsScreen({ navigation, route }: Props) {
   const { data, error, isLoading, isFetching, refetch } = useGetCountryQuery(countryCode);
 
   useEffect(() => {
-    navigation.setOptions({
-      title: data?.name ?? 'Country',
-      headerRight: data
-        ? () => (
-            <View style={styles.actions}>
-              <IconButton icon="share-2" label={`Share ${data.name}`} onPress={() => share(data)} />
-              <FavouriteButton country={data} />
-            </View>
-          )
-        : undefined,
-    });
-  }, [navigation, data]);
+    navigation.setOptions({ title: data?.name ?? 'Country' });
+  }, [navigation, data?.name]);
 
   if (isLoading) {
     return <Loading label="Loading country" />;
@@ -80,11 +70,15 @@ export function CountryDetailsScreen({ navigation, route }: Props) {
           resizeMode="contain"
           style={styles.flag}
         />
-        <View style={{ gap: spacing.xs }}>
-          <Text style={[typography.title, { color: colors.text }]}>{data.name}</Text>
-          {data.nativeName ? (
-            <Text style={[typography.body, { color: colors.textMuted }]}>{data.nativeName}</Text>
-          ) : null}
+        <View style={styles.titleRow}>
+          <View style={[styles.titleText, { gap: spacing.xs }]}>
+            <Text style={[typography.title, { color: colors.text }]}>{data.name}</Text>
+            {data.nativeName ? (
+              <Text style={[typography.body, { color: colors.textMuted }]}>{data.nativeName}</Text>
+            ) : null}
+          </View>
+          <IconButton icon="share-2" label={`Share ${data.name}`} onPress={() => share(data)} />
+          <FavouriteButton country={data} />
         </View>
         <View
           style={[
@@ -123,7 +117,8 @@ export function CountryDetailsScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  actions: { flexDirection: 'row' },
+  titleRow: { flexDirection: 'row', alignItems: 'center' },
+  titleText: { flex: 1 },
   content: { alignItems: 'center' },
   column: { width: '100%', maxWidth: MAX_CONTENT_WIDTH },
   flag: { width: '100%', aspectRatio: 1.8 },
