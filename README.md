@@ -17,7 +17,9 @@ IN3210 Assignment 2, index 234133X: **Travel & Countries** domain with the **Sha
 
 - Register and log in with validation; the token is kept in the Android Keystore / iOS Keychain
 - Country cards with search, loading, error with retry, empty state and pull-to-refresh
-- Details screen that loads its own data from the country code
+- Details screen that loads its own data from the country code, with swipeable photos of
+  well-known places (tap a place name to read about it)
+- Photo welcome screen and frosted-glass cards
 - Favourites with search, saved across restarts, with a floating-hearts animation
 - Share a country as a `passport://country/<code>` link that opens its details screen
 - Dark mode that is remembered (bonus)
@@ -99,11 +101,20 @@ listener middleware saves favourites and the theme when they change.
 | [DummyJSON](https://dummyjson.com) | Login and simulated registration |
 | [countries.dev](https://countries.dev) | Country data |
 | [flagcdn.com](https://flagcdn.com) | Flag images |
+| [Wikipedia](https://en.wikipedia.org) | Photos of places, chosen in `scripts/places.txt` |
 | [Exchange Rate API](https://www.exchangerate-api.com) | Currency rates |
 
 **Why not REST Countries?** Its free `v3.1` API has been shut down and now answers with a
 "deprecated" error, and the replacement needs an API key. countries.dev is free, needs no key
 and returns the same kind of data.
+
+## Credits
+
+Photos come from Wikipedia and Wikimedia Commons; each place name in the app links to its
+article. The visual style was inspired by the Figma Community files
+[Travel App (light and dark)](https://www.figma.com/community/file/1484012685207013182) and
+[Traveling Mobile Apps](https://www.figma.com/community/file/1485538108202922752). The screens
+and the logo were made for this project.
 
 ## Key decisions
 

@@ -52,10 +52,9 @@ export function PlacesHero({ places }: { places: Place[] }) {
           onPress={() => void Linking.openURL(places[page].page)}
           style={styles.link}
         >
-          <Text numberOfLines={1} style={[typography.label, { color: colors.text }]}>
+          <Text numberOfLines={1} style={[typography.heading, { color: colors.text }]}>
             {places[page]?.name}
           </Text>
-          <Text style={[typography.caption, { color: colors.textMuted }]}>Photo: Wikipedia</Text>
         </Pressable>
         <View style={[styles.dots, { gap: spacing.xs }]}>
           {places.length > 1

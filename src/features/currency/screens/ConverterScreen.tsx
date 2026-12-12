@@ -14,6 +14,9 @@ import { CurrencyPicker } from '../components/CurrencyPicker';
 import { buildCurrencyOptions, convert, formatAmount, parseAmount } from '../currency';
 import { useGetRatesQuery } from '../ratesApi';
 
+const MONEY_PHOTO =
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Euro_coins_and_banknotes_%28cropped%29.jpg/960px-Euro_coins_and_banknotes_%28cropped%29.jpg';
+
 export function ConverterScreen() {
   const { colors, spacing, typography } = useTheme();
   const countries = useGetCountriesQuery();
@@ -53,7 +56,7 @@ export function ConverterScreen() {
   const table = rates.data.rates;
 
   return (
-    <FormScreen edges={['left', 'right']}>
+    <FormScreen edges={['left', 'right']} banner={MONEY_PHOTO}>
       <TextField
         label="Amount"
         value={amountText}
