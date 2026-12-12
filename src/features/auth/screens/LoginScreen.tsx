@@ -1,9 +1,8 @@
-import { Feather } from '@expo/vector-icons';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { StyleSheet, Text } from 'react-native';
+import { Image, StyleSheet, Text } from 'react-native';
 
 import { useAppDispatch } from '../../../core/hooks';
 import type { AuthStackParamList } from '../../../core/navigation/types';
@@ -51,7 +50,11 @@ export function LoginScreen({ navigation, route }: Props) {
 
   return (
     <FormScreen>
-      <Feather name="globe" size={56} color={colors.primary} style={styles.center} />
+      <Image
+        source={require('../../../../assets/logo.png')}
+        style={styles.logo}
+        accessibilityLabel="Passport logo"
+      />
       <Text style={[typography.title, styles.center, { color: colors.text }]}>Passport</Text>
       <Text style={[typography.body, styles.center, { color: colors.textMuted }]}>
         Sign in to explore the world
@@ -100,5 +103,6 @@ export function LoginScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
+  logo: { width: 96, height: 96, alignSelf: 'center' },
   center: { textAlign: 'center', alignSelf: 'center' },
 });
