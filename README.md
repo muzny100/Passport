@@ -5,19 +5,25 @@ IN3210 Assignment 2, index 234133X: **Travel & Countries** domain with the **Sha
 
 ## Screenshots
 
-| Welcome | Login | Home |
-|---|---|---|
-| <img src="docs/screenshots/welcome.png" width="240"> | <img src="docs/screenshots/login.png" width="240"> | <img src="docs/screenshots/home.png" width="240"> |
+### Light theme
 
-| Details | Favourites | Twist: share |
-|---|---|---|
-| <img src="docs/screenshots/details.png" width="240"> | <img src="docs/screenshots/favourites.png" width="240"> | <img src="docs/screenshots/share.png" width="240"> |
+| Welcome | Login | Register | Home | Details |
+|---|---|---|---|---|
+| <img src="docs/screenshots/light/01-welcome.png" width="160"> | <img src="docs/screenshots/light/02-login.png" width="160"> | <img src="docs/screenshots/light/03-register.png" width="160"> | <img src="docs/screenshots/light/04-home.png" width="160"> | <img src="docs/screenshots/light/05-details.png" width="160"> |
 
-| Currency | Profile with dark mode on |   |
-|---|---|---|
-| <img src="docs/screenshots/currency.png" width="240"> | <img src="docs/screenshots/profile.png" width="240"> |  |
+| Favourites | Twist: share | Currency | Currency search | Profile |
+|---|---|---|---|---|
+| <img src="docs/screenshots/light/06-favourites.png" width="160"> | <img src="docs/screenshots/light/07-share.png" width="160"> | <img src="docs/screenshots/light/08-currency.png" width="160"> | <img src="docs/screenshots/light/09-currency-search.png" width="160"> | <img src="docs/screenshots/light/10-profile.png" width="160"> |
 
-The screens above are in dark mode. Light mode is the default.
+### Dark theme
+
+| Welcome | Login | Register | Home | Details |
+|---|---|---|---|---|
+| <img src="docs/screenshots/dark/01-welcome.png" width="160"> | <img src="docs/screenshots/dark/02-login.png" width="160"> | <img src="docs/screenshots/dark/03-register.png" width="160"> | <img src="docs/screenshots/dark/04-home.png" width="160"> | <img src="docs/screenshots/dark/05-details.png" width="160"> |
+
+| Favourites | Twist: share | Currency | Currency search | Profile |
+|---|---|---|---|---|
+| <img src="docs/screenshots/dark/06-favourites.png" width="160"> | <img src="docs/screenshots/dark/07-share.png" width="160"> | <img src="docs/screenshots/dark/08-currency.png" width="160"> | <img src="docs/screenshots/dark/09-currency-search.png" width="160"> | <img src="docs/screenshots/dark/10-profile.png" width="160"> |
 
 ## Features
 
