@@ -1,7 +1,188 @@
 # Passport
 
-A React Native discovery app for exploring countries and planning a travel wishlist.
-IN3210 Assignment 2, index 234133X: **Travel & Countries** domain with the **Share & deep link** twist.
+A country discovery and travel wishlist app built with **Expo**, **React Native** and
+**TypeScript (strict mode)** for **IN3210 Mobile Applications Development, Assignment 2**.
+Index 234133X: **Travel & Countries** domain with the **Share & deep link** twist.
+
+Users sign in, browse the countries of the world, read about each one with photos of well-known
+places, keep a list of favourites, share a country as a link that opens it in the app, and
+convert between currencies.
+
+---
+
+## Features
+
+- **Authentication:** welcome, login and register screens with `react-hook-form` and `zod`
+  validation, password visibility toggle, error messages and session restore at launch.
+- **Discovery:** country cards with flag, capital and region, search, pull-to-refresh, loading,
+  empty and retryable error states. Two columns on screens 600 wide or more.
+- **Details:** loads its own data from the country code only; swipeable place photos (tap a place
+  name to read about it), flag, capital, region, population, area, languages, currencies and
+  time zones.
+- **Favourites:** heart on cards and Details, floating-hearts animation, search, and saved across
+  restarts.
+- **Share & deep link (twist):** share `passport://country/<code>`; opening it shows that
+  country, after login if signed out.
+- **Dark mode (bonus):** a switch on Profile that is remembered after restart.
+- **Currency converter (extra):** any currency to any other, searchable by country, currency name
+  or code.
+
+---
+
+## Tech stack
+
+- **Framework:** Expo (SDK 58), React Native 0.88, React 19, TypeScript (`strict: true`)
+- **Navigation:** React Navigation (`native-stack`, `bottom-tabs`)
+- **State and networking:** Redux Toolkit, RTK Query, `react-redux`, AsyncStorage
+- **Security and deep linking:** `expo-secure-store`, `expo-linking`
+- **Forms and validation:** `react-hook-form`, `zod`, `@hookform/resolvers`
+- **UI:** `@expo/vector-icons` (Feather icons), `expo-image`, `react-native-safe-area-context`,
+  React Native `Animated`
+- **Quality:** Jest (`jest-expo`), ESLint (`eslint-config-expo`), Prettier
+
+---
+
+## Prerequisites and setup
+
+- Node.js 22 or newer and `npm`
+- An Android emulator or phone. Expo Go is enough to try the app; a full build is needed for
+  `passport://` links.
+
+```bash
+git clone https://github.com/muzny100/Passport.git
+cd Passport
+npm install
+npx expo start            # scan the QR code with Expo Go
+```
+
+For the full build (needs Android Studio with the SDK):
+
+```bash
+npx expo run:android
+```
+
+### Demo login
+
+Tap **Try the demo account**, or sign in with this public DummyJSON test user:
+
+- **Username:** `michaelw`
+- **Password:** `michaelwpass`
+
+> **Note:** DummyJSON only simulates registration (`POST /users/add`). New accounts are not saved
+> on the server, so they cannot sign in.
+
+---
+
+## Architecture overview
+
+### Folder structure
+
+```text
+src/
+  core/            store.ts, hooks.ts, navigation/ (root, auth stack, tabs, linking, types)
+  features/
+    auth/          DummyJSON API, slice, thunks, secure storage, schemas, screens
+    countries/     API, mappers, types, place photos, card, Home and Details screens
+    favourites/    slice, storage, heart button, screen
+    currency/      rates API, conversion logic, converter screen
+    profile/       Profile screen
+  shared/
+    theme/         design tokens, light and dark themes, theme slice
+    components/    Button, TextField, SearchBar, StateView, backgrounds and others
+    utils/         error messages
+```
+
+### Data flow
+
+```mermaid
+flowchart LR
+  UI["Screens and components"] --> Hooks["Typed Redux hooks and RTK Query hooks"]
+  Hooks --> RTK["RTK Query (auth, countries, rates)"]
+  Hooks --> Slices["Slices (auth, favourites, theme)"]
+  RTK --> APIs["DummyJSON, countries.dev, Exchange Rate API"]
+  Slices --> Listener["Listener middleware"] --> Async["AsyncStorage (favourites, dark mode)"]
+  Slices --> Secure["expo-secure-store (token and user)"]
+```
+
+---
+
+## State management, storage and deep linking
+
+### State management choice
+
+- **RTK Query** handles all API requests, caching, loading and error flags and refetching
+  without hand-written thunks.
+- **Redux slices** hold local state: `auth`, `favourites` and `theme`.
+- **Thunks** handle sign-in, sign-out and restoring the session.
+
+### Secure token storage
+
+- The token is saved with the user profile in `expo-secure-store` (Android Keystore or iOS
+  Keychain), never in AsyncStorage.
+- At launch the session is restored and the token checked. Only a rejected token signs the user
+  out, so being offline does not. Logout deletes the entry and clears the auth cache.
+
+### Favourites persistence
+
+A listener middleware writes favourites to AsyncStorage when they change. A small summary of each
+country is stored, so the list appears straight after a restart. Favourites belong to the device,
+not to an account.
+
+### Share and deep link twist
+
+- `app.json` declares the `passport` scheme, and `src/core/navigation/linking.ts` maps
+  `country/:countryCode` to Details, with the country list underneath so Back works.
+- A link opened while signed out is kept until the user signs in.
+- A code that does not exist shows a "Country not found" screen instead of crashing.
+- Expo Go cannot open custom schemes, so its `exp://.../--/country/<code>` form is accepted too.
+
+Test it on the installed app:
+
+```bash
+adb shell am start -a android.intent.action.VIEW -d "passport://country/JPN"
+```
+
+Or in Expo Go:
+
+```bash
+adb shell am start -a android.intent.action.VIEW -d "exp://127.0.0.1:8081/--/country/JPN" host.exp.exponent
+```
+
+### APIs
+
+| API | Used for |
+|---|---|
+| [DummyJSON](https://dummyjson.com) | Login and simulated registration |
+| [countries.dev](https://countries.dev) | Country data |
+| [flagcdn.com](https://flagcdn.com) | Flag images |
+| [Wikipedia](https://en.wikipedia.org) | Place photos, listed in `scripts/places.txt` |
+| [Exchange Rate API](https://www.exchangerate-api.com) | Currency rates |
+
+REST Countries' free `v3.1` API has been shut down and its replacement needs an API key, so the
+app uses countries.dev, which needs none.
+
+---
+
+## Testing and verification
+
+```bash
+npm test            # Jest: auth schemas and slice, favourites, theme, mappers, currency, links
+npm run lint
+npm run typecheck
+```
+
+---
+
+## Building an APK
+
+```bash
+npx expo prebuild --platform android
+cd android && ./gradlew app:assembleRelease
+```
+
+The file is written to `android/app/build/outputs/apk/release/app-release.apk`.
+
+---
 
 ## Screenshots
 
@@ -25,100 +206,32 @@ IN3210 Assignment 2, index 234133X: **Travel & Countries** domain with the **Sha
 |---|---|---|---|---|
 | <img src="docs/screenshots/dark/06-favourites.png" width="160"> | <img src="docs/screenshots/dark/07-share.png" width="160"> | <img src="docs/screenshots/dark/08-currency.png" width="160"> | <img src="docs/screenshots/dark/09-currency-search.png" width="160"> | <img src="docs/screenshots/dark/10-profile.png" width="160"> |
 
-## Features
+---
 
-- Register and log in with validation; the token is kept in the Android Keystore / iOS Keychain
-- Country cards with search, loading, error with retry, empty state and pull-to-refresh
-- Details screen that loads its own data from the country code, with swipeable photos of
-  well-known places (tap a place name to read about it)
-- Photo welcome screen and frosted-glass cards
-- Favourites with search, saved across restarts, with a floating-hearts animation
-- Share a country as a `passport://country/<code>` link that opens its details screen
-- Dark mode that is remembered (bonus)
-- Currency converter, searchable by country, currency name or code
+## Key decisions
 
-## Setup
+_Draft: to be rewritten in my own words before submission._
 
-You need Node 20 or newer and, for Android, Android Studio with an emulator.
+- **Why RTK Query over manual thunks?**
+  - Most of the async work is fetching data. With thunks, every endpoint would need its own
+    loading, error and success handling. RTK Query provides these and `refetch`, which the
+    loading, retry and empty states use directly. The country list is also cached and reused by
+    the currency tab.
+- **Why feature-based folders?**
+  - Everything for one feature (screens, API, slice, tests) sits together, so it can be changed
+    without touching the others. Only reused code goes in `shared/`.
+- **How does the twist work end to end?**
+  - Share builds `passport://country/<code>` and opens the system share sheet. React Navigation
+    maps the path to Details, which receives only the code and loads its own data. If nobody is
+    signed in, the link is kept and opened after login.
+- **Why is the token in secure storage and favourites in AsyncStorage?**
+  - The token is sensitive and the brief rules out AsyncStorage for it. Favourites are not
+    sensitive and only need to survive restarts.
+- **Why Expo?**
+  - It allowed quick testing in Expo Go on a slow connection. The trade-off is that `passport://`
+    links work only in a full build.
 
-```bash
-npm install
-npx expo start --android      # run in Expo Go
-npx expo run:android          # full build: needed for passport:// links
-```
-
-To sign in, tap **Try the demo account**. DummyJSON only simulates registration, so a newly
-created account cannot sign in.
-
-### Testing the deep link
-
-In the installed app:
-
-```bash
-adb shell am start -a android.intent.action.VIEW -d "passport://country/JPN"
-```
-
-In Expo Go, which cannot open custom schemes:
-
-```bash
-adb shell am start -a android.intent.action.VIEW -d "exp://127.0.0.1:8081/--/country/JPN" host.exp.exponent
-```
-
-### Checks
-
-```bash
-npm run lint
-npm run typecheck
-npm test
-```
-
-## Architecture
-
-```
-src/
-  core/        store, typed hooks, navigation and deep-link setup
-  features/
-    auth/        API, slice, secure storage, validation, screens
-    countries/   API, mappers, list and details screens
-    favourites/  slice, storage, heart button, screen
-    currency/    rates API, conversion logic, converter screen
-    profile/     user details, dark mode switch, log out
-  shared/      theme tokens, reusable components, utilities
-```
-
-Screens read state through hooks, API calls live in the `*Api.ts` files, and pure logic
-(mappers, validation, conversion) is kept apart so that it can be tested.
-
-Navigation: signed-out users get a stack (Login, Register). Signed-in users get bottom tabs
-(Home, Favourites, Currency, Profile), where Home and Favourites are stacks that lead to Details.
-Route params are typed in `src/core/navigation/types.ts`.
-
-## State management
-
-Redux Toolkit. **RTK Query** handles server data because it provides loading and error state,
-caching and refetching without hand-written thunks. **Slices** hold client state (session,
-favourites, theme). Short thunks handle sign-in, sign-out and restoring the session, and a
-listener middleware saves favourites and the theme when they change.
-
-| Data | Where it is stored |
-|---|---|
-| Auth token and user | `expo-secure-store` (Keystore / Keychain) |
-| Favourites and dark mode | AsyncStorage |
-| Country data and rates | RTK Query cache, in memory |
-
-## APIs
-
-| API | Used for |
-|---|---|
-| [DummyJSON](https://dummyjson.com) | Login and simulated registration |
-| [countries.dev](https://countries.dev) | Country data |
-| [flagcdn.com](https://flagcdn.com) | Flag images |
-| [Wikipedia](https://en.wikipedia.org) | Photos of places, chosen in `scripts/places.txt` |
-| [Exchange Rate API](https://www.exchangerate-api.com) | Currency rates |
-
-**Why not REST Countries?** Its free `v3.1` API has been shut down and now answers with a
-"deprecated" error, and the replacement needs an API key. countries.dev is free, needs no key
-and returns the same kind of data.
+---
 
 ## Credits
 
@@ -127,17 +240,3 @@ article. The visual style was inspired by the Figma Community files
 [Travel App (light and dark)](https://www.figma.com/community/file/1484012685207013182) and
 [Traveling Mobile Apps](https://www.figma.com/community/file/1485538108202922752). The screens
 and the logo were made for this project.
-
-## Key decisions
-
-_Draft: to be rewritten in my own words before submission._
-
-1. **RTK Query for server data.** It gives every screen the same loading, error and retry
-   behaviour, and caches the country list so the currency tab can reuse it.
-2. **Folders by feature.** Everything about one feature sits together; only reusable code goes
-   in `shared`.
-3. **Details takes only a country code.** The same screen then works from the list, from
-   favourites and from a deep link.
-4. **How the twist works.** Share builds `passport://country/<code>`. React Navigation maps that
-   path to the details screen with the list underneath, so Back works. A link opened while signed
-   out is kept until the user signs in.
