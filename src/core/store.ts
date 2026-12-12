@@ -1,19 +1,35 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore, createListenerMiddleware } from '@reduxjs/toolkit';
 
 import { authApi } from '../features/auth/authApi';
 import { authReducer } from '../features/auth/authSlice';
 import { countriesApi } from '../features/countries/countriesApi';
 import { ratesApi } from '../features/currency/ratesApi';
+import { favouritesReducer, favouriteToggled } from '../features/favourites/favouritesSlice';
+import { favouritesStorage } from '../features/favourites/favouritesStorage';
+
+const persistence = createListenerMiddleware();
+persistence.startListening({
+  actionCreator: favouriteToggled,
+  effect: async (_action, api) => {
+    const state = api.getState() as {
+      favourites: { items: Parameters<typeof favouritesStorage.save>[0] };
+    };
+    await favouritesStorage.save(state.favourites.items);
+  },
+});
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    favourites: favouritesReducer,
     [authApi.reducerPath]: authApi.reducer,
     [countriesApi.reducerPath]: countriesApi.reducer,
     [ratesApi.reducerPath]: ratesApi.reducer,
   },
   middleware: (getDefault) =>
-    getDefault().concat(authApi.middleware, countriesApi.middleware, ratesApi.middleware),
+    getDefault()
+      .prepend(persistence.middleware)
+      .concat(authApi.middleware, countriesApi.middleware, ratesApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;
