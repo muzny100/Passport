@@ -1,4 +1,5 @@
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import * as Linking from 'expo-linking';
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
@@ -8,6 +9,7 @@ import { favouritesStorage } from '../../features/favourites/favouritesStorage';
 import { useTheme } from '../../shared/theme';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { AuthNavigator } from './AuthNavigator';
+import { linking, rememberLink } from './linking';
 import { MainTabs } from './MainTabs';
 
 /** Shows the auth flow or the main tabs depending on the session. */
@@ -22,6 +24,14 @@ export function RootNavigator() {
     void favouritesStorage.load().then((items) => dispatch(favouritesLoaded(items)));
   }, [dispatch]);
 
+  useEffect(() => {
+    if (status === 'signedIn') {
+      return;
+    }
+    const subscription = Linking.addEventListener('url', ({ url }) => rememberLink(url));
+    return () => subscription.remove();
+  }, [status]);
+
   if (status === 'restoring' || !favouritesReady) {
     return (
       <View style={[styles.loading, { backgroundColor: colors.background }]}>
@@ -32,6 +42,9 @@ export function RootNavigator() {
 
   return (
     <NavigationContainer
+      // A fresh container after sign in picks up a waiting link.
+      key={status}
+      linking={status === 'signedIn' ? linking : undefined}
       theme={{
         ...DefaultTheme,
         colors: {
