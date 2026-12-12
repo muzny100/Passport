@@ -35,7 +35,8 @@ export const registerSchema = z
       .min(1, 'Choose a password')
       .min(8, 'Password must be at least 8 characters')
       .regex(/[A-Za-z]/, 'Password needs at least one letter')
-      .regex(/\d/, 'Password needs at least one number'),
+      .regex(/\d/, 'Password needs at least one number')
+      .regex(/[^A-Za-z0-9\s]/, 'Password needs at least one symbol, such as ! @ # $'),
     confirmPassword: z.string().min(1, 'Confirm your password'),
   })
   .refine((values) => values.password === values.confirmPassword, {

@@ -5,8 +5,8 @@ const valid = {
   lastName: 'Lovelace',
   username: 'ada_l',
   email: 'ada@example.com',
-  password: 'engine1842',
-  confirmPassword: 'engine1842',
+  password: 'engine@1842',
+  confirmPassword: 'engine@1842',
 };
 
 const errorsFor = (values: object) =>
@@ -28,8 +28,14 @@ describe('registerSchema', () => {
     );
   });
 
+  it('requires a symbol in the password', () => {
+    expect(errorsFor({ password: 'engine1842', confirmPassword: 'engine1842' })).toContain(
+      'Password needs at least one symbol, such as ! @ # $',
+    );
+  });
+
   it('requires matching passwords', () => {
-    expect(errorsFor({ confirmPassword: 'engine1843' })).toContain('Passwords do not match');
+    expect(errorsFor({ confirmPassword: 'engine@1843' })).toContain('Passwords do not match');
   });
 });
 
